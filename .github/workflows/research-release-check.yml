@@ -1,0 +1,47 @@
+name: Research release checks
+on:
+  pull_request:
+  push:
+    branches: [feature/legal-research-workspace]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r backend/requirements.txt
+      - name: Geographic and rights regression tests
+        working-directory: backend
+        run: python -m pytest -q tests/test_geography.py tests/test_geography_safeguards.py tests/test_source_rights.py
+      - name: Full backend suite
+        if: always()
+        working-directory: backend
+        run: python -m pytest -q
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - working-directory: frontend
+        run: npm install --no-audit --no-fund
+      - name: Default frontend build
+        working-directory: frontend
+        run: npm run build
+      - name: Map-enabled frontend build
+        working-directory: frontend
+        env:
+          VITE_GEOGRAPHY_ENABLED: 'true'
+        run: npm run build
+      - name: Validate compose configuration
+        run: |
+          docker compose -f docker-compose.yml config --quiet
+          GEOGRAPHY_ENABLED=true INTERNATIONAL_CATALOGUE_ENABLED=true docker compose -f docker-compose.yml config --quiet
