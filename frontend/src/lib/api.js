@@ -78,6 +78,7 @@ function toQuery(params) {
 }
 
 export const api = {
+  evaluateVesselV2: (profile) => request('/api/v1/applicability/evaluate', { method: 'POST', body: JSON.stringify(profile) }),
   instruments: (params) => request(`/api/instruments${toQuery(params)}`),
   instrumentText: (id) => request(`/api/instruments/${id}/text`, { cache: 'no-store' }),
   search: (params) => request(`/api/search${toQuery(params)}`),
