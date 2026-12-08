@@ -768,7 +768,7 @@ export default function DocumentPage({ documentId, query }) {
 
   return (
     <article className="document" lang={document.language || 'da'}>
-      <p className="back-link"><a href="#/">← Tilbage til søgning</a></p>
+      <p className="back-link"><a href={query?.q ? `#/?${new URLSearchParams({ q: query.q })}` : "#/"}>← Tilbage til søgning</a></p>
 
       <SyntheticWarning text={document.synthetic_notice} />
 
@@ -791,6 +791,11 @@ export default function DocumentPage({ documentId, query }) {
           <span>· {formatDate(document.published_date)}</span>
         </div>
 
+        <div className="research-actions" aria-label="Dokumentnavigation">
+          {document.source_url && <a href={document.source_url} target="_blank" rel="noreferrer">Åbn officiel kilde ↗</a>}
+          <a href="#/bibliotek">Lovbibliotek</a>
+          {document.categories?.map(category => <a key={category.slug} href={`#/?${new URLSearchParams({category:category.slug})}`}>{category.name}</a>)}
+        </div>
         <LegalBasis items={document.legal_basis} />
       </header>
 
