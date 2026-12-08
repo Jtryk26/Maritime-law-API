@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { useRoute } from './lib/router.js'
 import { GEOGRAPHY_ENABLED } from './lib/features.js'
+import LibraryPage from './pages/LibraryPage.jsx'
 import SearchPage from './pages/SearchPage.jsx'
 import DocumentPage from './pages/DocumentPage.jsx'
 import ApplicabilityPage from './pages/ApplicabilityPage.jsx'
@@ -18,6 +19,7 @@ const MapPage = GEOGRAPHY_ENABLED ? lazy(() => import('./pages/MapPage.jsx')) : 
  */
 const NAV_ITEMS = [
   { href: '#/', label: 'Søg i lovgivning', route: 'search' },
+  { href: '#/bibliotek', label: 'Lovbibliotek', route: 'library' },
   { href: '#/anvendelighed', label: 'Skibsvurdering', route: 'applicability' },
   ...(GEOGRAPHY_ENABLED ? [{ href: '#/kort', label: 'Kort (eksperimentel)', route: 'map' }] : []),
 ]
@@ -32,12 +34,13 @@ export default function App() {
           <a className="wordmark" href="#/">
             Maritim <span>Lovdatabase</span>
           </a>
-          <nav>
+          <nav aria-label="Hovednavigation">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 className={route.name === item.route ? 'active' : ''}
+                aria-current={route.name === item.route ? 'page' : undefined}
               >
                 {item.label}
               </a>
@@ -47,9 +50,10 @@ export default function App() {
       </header>
 
       <main>
+        {route.name === 'library' && <LibraryPage />}
         {(route.name === 'search' || (route.name === 'map' && !MapPage)) && <SearchPage query={route.query} />}
         {route.name === 'document' && (
-          <DocumentPage documentId={route.documentId} query={route.query} />
+          <DocumentPage key={route.documentId} documentId={route.documentId} query={route.query} />
         )}
         {route.name === 'applicability' && (
           <ApplicabilityPage ruleId={route.ruleId} query={route.query} />
