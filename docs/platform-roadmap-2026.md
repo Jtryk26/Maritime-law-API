@@ -91,3 +91,7 @@ This diagram is the **target conceptual architecture**. GitDiagram's generated p
 3. Vessel applicability API/frontend contract tests and rule transparency.
 4. Geography rights-revocation purge and regression tests.
 5. International catalogue metadata-only pilot and legal rights review.
+
+## Revised vessel research scope — 8 December 2026
+
+No commercial vessel-data API, AIS integration, ship registry ingestion or mandatory vessel identity. The system is self-hosted, free to use, and should use open-source dependencies and permitted source data. The public UI uses selectable vessel families and subtype labels, exact statutory measurements, flag, operating area and construction dates. Labels are navigation aids, not universal statutory definitions. Rules must use the exact legal wording, measurement definition, operator, temporal scope and exceptions, with an approved source reference. Never infer a tonnage or keel date from a vessel type. Missing fields remain unknown; no legal result may be inferred from absence of a reviewed rule. The current backend requires a profile label, supplied by the UI from the selected type when no name is entered. Rule-specific subtype vocabulary and legal coverage must be reviewed before deployment. No AI assistant.
