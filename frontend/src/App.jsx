@@ -24,11 +24,12 @@ const NAV_ITEMS = [
   { href: '#/international', label: 'Internationalt', route: 'international' },
   { href: '#/?sort=date_desc', label: 'Nyeste udstedelser', route: 'recent' },
   { href: '#/anvendelighed', label: 'Skibsvurdering', route: 'applicability' },
-  ...(GEOGRAPHY_ENABLED ? [{ href: '#/kort', label: 'Kort (eksperimentel)', route: 'map' }] : []),
+  ...(GEOGRAPHY_ENABLED ? [{ href: '#/kort', label: 'Geografisk kort', route: 'map' }] : []),
 ]
 
 export default function App() {
   const route = useRoute()
+  const activeRoute = route.name === 'search' && route.query.sort === 'date_desc' ? 'recent' : route.name
 
   return (
     <div className="app">
@@ -42,8 +43,8 @@ export default function App() {
               <a
                 key={item.href}
                 href={item.href}
-                className={(route.name === item.route || (item.route === 'recent' && route.name === 'search' && route.query.sort === 'date_desc')) ? 'active' : ''}
-                aria-current={route.name === item.route ? 'page' : undefined}
+                className={activeRoute === item.route ? 'active' : ''}
+                aria-current={activeRoute === item.route ? 'page' : undefined}
               >
                 {item.label}
               </a>
