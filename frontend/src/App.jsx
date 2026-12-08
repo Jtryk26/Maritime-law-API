@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { useRoute } from './lib/router.js'
 import { GEOGRAPHY_ENABLED } from './lib/features.js'
+import InternationalPage from './pages/InternationalPage.jsx'
 import LibraryPage from './pages/LibraryPage.jsx'
 import SearchPage from './pages/SearchPage.jsx'
 import DocumentPage from './pages/DocumentPage.jsx'
@@ -20,6 +21,8 @@ const MapPage = GEOGRAPHY_ENABLED ? lazy(() => import('./pages/MapPage.jsx')) : 
 const NAV_ITEMS = [
   { href: '#/', label: 'Søg i lovgivning', route: 'search' },
   { href: '#/bibliotek', label: 'Lovbibliotek', route: 'library' },
+  { href: '#/international', label: 'Internationalt', route: 'international' },
+  { href: '#/?sort=date_desc', label: 'Nyeste udstedelser', route: 'recent' },
   { href: '#/anvendelighed', label: 'Skibsvurdering', route: 'applicability' },
   ...(GEOGRAPHY_ENABLED ? [{ href: '#/kort', label: 'Kort (eksperimentel)', route: 'map' }] : []),
 ]
@@ -39,7 +42,7 @@ export default function App() {
               <a
                 key={item.href}
                 href={item.href}
-                className={route.name === item.route ? 'active' : ''}
+                className={(route.name === item.route || (item.route === 'recent' && route.name === 'search' && route.query.sort === 'date_desc')) ? 'active' : ''}
                 aria-current={route.name === item.route ? 'page' : undefined}
               >
                 {item.label}
@@ -51,6 +54,7 @@ export default function App() {
 
       <main>
         {route.name === 'library' && <LibraryPage />}
+        {route.name === 'international' && <InternationalPage />}
         {(route.name === 'search' || (route.name === 'map' && !MapPage)) && <SearchPage query={route.query} />}
         {route.name === 'document' && (
           <DocumentPage key={route.documentId} documentId={route.documentId} query={route.query} />
