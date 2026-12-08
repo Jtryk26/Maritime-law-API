@@ -236,6 +236,10 @@ class RightsService:
         evidence.revoked_at = datetime.now(timezone.utc)
         provenances = self.session.scalars(select(LegalProvenance).where(
             LegalProvenance.rights_evidence_id == evidence_id)).all()
+        from app.models.geography import (
+            DocumentGeographicApplicability, GeographicReviewQueueItem, GeographicDetectionRun,
+        )
+        purged_geo_documents = set()
         for provenance in provenances:
             version = self.session.get(DocumentVersion, provenance.version_id)
             version.content = ""
@@ -244,6 +248,12 @@ class RightsService:
             provenance.coverage_status = "rights_review"
             self.session.execute(delete(DocumentChunk).where(DocumentChunk.version_id == version.id))
             document = version.document
+            # Conservatively purge all geographic evidence for this document,
+            # including superseded review chains and version-less queue entries.
+            if document.id not in purged_geo_documents:
+                for model in (DocumentGeographicApplicability, GeographicReviewQueueItem, GeographicDetectionRun):
+                    self.session.execute(delete(model).where(model.document_id == document.id))
+                purged_geo_documents.add(document.id)
             if document.embedded_version_id == version.id:
                 document.embedded_version_id = None
                 document.embedding_model = None
