@@ -33,3 +33,13 @@
 .research-contents { position:sticky; top:16px; max-height:calc(100vh - 32px); overflow:auto; min-width:0; }
 @media(max-width:1000px){.research-reader{grid-template-columns:minmax(0,1fr) minmax(210px,270px)}.research-contents{position:static;max-height:none;grid-column:1/-1}}
 @media(max-width:750px){.research-reader{grid-template-columns:minmax(0,1fr)}.legal-network{grid-row:2}.research-contents{grid-row:1}}
+
+.vessel-questionnaire fieldset { border:1px solid var(--line); padding:16px; margin:0 0 18px; min-width:0; }
+.vessel-questionnaire legend { font-weight:600; color:var(--heading); padding:0 6px; }
+.vessel-questionnaire label { display:block; }
+.vessel-subtypes { display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:12px; }
+.vessel-subtypes p { flex-basis:100%; margin:0; color:var(--ink-muted); }
+.vessel-subtypes label { display:flex; align-items:center; gap:6px; }
+.vessel-subtypes input { width:auto; }
+.vessel-questionnaire details { margin-bottom:16px; }
+.vessel-questionnaire summary { cursor:pointer; font-weight:600; }
