@@ -27,3 +27,9 @@
 .comparison-different { background:var(--highlight); border-left:3px solid var(--brass); padding-left:5px; }
 @media(max-width:900px){.research-reader{grid-template-columns:1fr}.legal-network{position:static;max-height:none;grid-row:1}}
 @media(max-width:600px){.comparison-grid{grid-template-columns:1fr}.masthead nav{flex-wrap:wrap}}
+
+.document.research-document { max-width:none; }
+.research-reader { grid-template-columns:minmax(140px,190px) minmax(0,1fr) minmax(210px,270px); }
+.research-contents { position:sticky; top:16px; max-height:calc(100vh - 32px); overflow:auto; min-width:0; }
+@media(max-width:1000px){.research-reader{grid-template-columns:minmax(0,1fr) minmax(210px,270px)}.research-contents{position:static;max-height:none;grid-column:1/-1}}
+@media(max-width:750px){.research-reader{grid-template-columns:minmax(0,1fr)}.legal-network{grid-row:2}.research-contents{grid-row:1}}
