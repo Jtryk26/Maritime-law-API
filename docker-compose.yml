@@ -128,6 +128,8 @@ services:
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
       ENVIRONMENT: ${ENVIRONMENT:-development}
       # Vælges bevidst. Der falder aldrig automatisk tilbage til fixture.
+      GEOGRAPHY_ENABLED: ${GEOGRAPHY_ENABLED:-false}
+      INTERNATIONAL_CATALOGUE_ENABLED: ${INTERNATIONAL_CATALOGUE_ENABLED:-false}
       SOURCE_CLIENT: ${SOURCE_CLIENT:-production}
       RETSINFORMATION_BASE_URL: ${RETSINFORMATION_BASE_URL:-https://api.retsinformation.dk}
       RETSINFORMATION_DOCUMENT_BASE_URL: ${RETSINFORMATION_DOCUMENT_BASE_URL:-https://www.retsinformation.dk}
@@ -183,6 +185,8 @@ services:
     build:
       context: .
       dockerfile: frontend/Dockerfile
+      args:
+        VITE_GEOGRAPHY_ENABLED: ${GEOGRAPHY_ENABLED:-false}
     container_name: maritim-frontend
     depends_on:
       backend:
