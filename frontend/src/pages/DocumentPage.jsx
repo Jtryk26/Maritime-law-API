@@ -1,3 +1,4 @@
+import { LegalNetwork, VersionComparison } from '../components/LegalNetwork.jsx'
 /**
  * Dokumentside — en læsevisning af lovtekst.
  *
@@ -801,6 +802,7 @@ export default function DocumentPage({ documentId, query }) {
 
       <DocumentHistory document={document} />
 
+      <div className="research-reader">
       <div className="doc-body">
         {showingHistoric && (
           <div className="stale-warning">
@@ -903,6 +905,7 @@ export default function DocumentPage({ documentId, query }) {
           <RelevanceExplanation relevance={document.relevance} bare />
         </Disclosure>
 
+        <VersionComparison document={document} />
         <Disclosure summary="Vis hentede versioner og ændringslog" count={document.versions?.length}>
           <VersionHistory
             document={document}
@@ -913,6 +916,8 @@ export default function DocumentPage({ documentId, query }) {
         </Disclosure>
       </div>
 
+      <LegalNetwork document={document} />
+      </div>
       <SimilarDocuments documentId={document.id} />
 
       <LegalNotice text={document.legal_notice} />
