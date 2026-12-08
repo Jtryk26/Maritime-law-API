@@ -5,6 +5,8 @@ WORKDIR /app
 COPY frontend/package.json frontend/package-lock.json* ./
 RUN npm install --no-audit --no-fund
 
+ARG VITE_GEOGRAPHY_ENABLED=false
+ENV VITE_GEOGRAPHY_ENABLED=$VITE_GEOGRAPHY_ENABLED
 COPY frontend/ ./
 RUN npm run build
 
