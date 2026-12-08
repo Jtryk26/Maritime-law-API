@@ -5,6 +5,7 @@ import InternationalPage from './pages/InternationalPage.jsx'
 import LibraryPage from './pages/LibraryPage.jsx'
 import SearchPage from './pages/SearchPage.jsx'
 import DocumentPage from './pages/DocumentPage.jsx'
+import VesselResearchPage from './pages/VesselResearchPage.jsx'
 import ApplicabilityPage from './pages/ApplicabilityPage.jsx'
 import { Loading } from './components/Common.jsx'
 
@@ -23,7 +24,7 @@ const NAV_ITEMS = [
   { href: '#/bibliotek', label: 'Lovbibliotek', route: 'library' },
   { href: '#/international', label: 'Internationalt', route: 'international' },
   { href: '#/?sort=date_desc', label: 'Nyeste udstedelser', route: 'recent' },
-  { href: '#/anvendelighed', label: 'Skibsvurdering', route: 'applicability' },
+  { href: '#/skibsregler', label: 'Skibsvurdering', route: 'vessel' },
   ...(GEOGRAPHY_ENABLED ? [{ href: '#/kort', label: 'Geografisk kort', route: 'map' }] : []),
 ]
 
@@ -55,6 +56,7 @@ export default function App() {
 
       <main>
         {route.name === 'library' && <LibraryPage />}
+        {route.name === 'vessel' && <VesselResearchPage />}
         {route.name === 'international' && <InternationalPage />}
         {(route.name === 'search' || (route.name === 'map' && !MapPage)) && <SearchPage query={route.query} />}
         {route.name === 'document' && (
