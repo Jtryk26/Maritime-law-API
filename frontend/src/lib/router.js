@@ -32,6 +32,7 @@ export function parseHash(hash) {
   if (segments[0] === 'anvendelighed' || segments[0] === 'skibsvurdering') {
     return { name: 'applicability', ruleId: segments[1] ? Number(segments[1]) : null, query }
   }
+  if (segments[0] === 'international') return { name: 'international', query }
   if (segments[0] === 'bibliotek') return { name: 'library', query }
   if (segments[0] === 'kort') {
     return { name: 'map', query }
