@@ -768,7 +768,7 @@ export default function DocumentPage({ documentId, query }) {
   if (!document) return null
 
   return (
-    <article className="document" lang={document.language || 'da'}>
+    <article className="document research-document" lang={document.language || 'da'}>
       <p className="back-link"><a href={query?.q ? `#/?${new URLSearchParams({ q: query.q })}` : "#/"}>← Tilbage til søgning</a></p>
 
       <SyntheticWarning text={document.synthetic_notice} />
@@ -803,6 +803,10 @@ export default function DocumentPage({ documentId, query }) {
       <DocumentHistory document={document} />
 
       <div className="research-reader">
+      <aside className="research-contents" aria-label="Dokumentets indhold">
+        {!showingHistoric && <TableOfContents structure={structure} documentId={document.id} />}
+        <p><a href="#/bibliotek">Til lovbiblioteket</a></p>
+      </aside>
       <div className="doc-body">
         {showingHistoric && (
           <div className="stale-warning">
@@ -837,8 +841,6 @@ export default function DocumentPage({ documentId, query }) {
             )}
           </div>
         )}
-
-        {!showingHistoric && <TableOfContents structure={structure} documentId={document.id} />}
 
         {treatyText ? (
           <TreatyText text={rawText} lang={document.language} />
