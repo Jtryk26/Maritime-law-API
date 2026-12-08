@@ -40,7 +40,7 @@ export default function LibraryPage() {
           <a className="research-tile" href="#/"><strong>Søg i lovgivning</strong><span>Find en paragraf, et dokumentnummer eller et maritimt begreb.</span></a>
           <a className="research-tile" href={searchHref({law_class:'kernelaw'})}><strong>Centrale regelsæt</strong><span>Find de brede regler, der danner grundlag for skibsfarten.</span></a>
           <a className="research-tile" href={searchHref({sort:'date_desc'})}><strong>Nyeste udstedelser</strong><span>Sorteret efter udstedelsesdato, ikke efter ikrafttrædelse eller seneste import.</span></a>
-          <a className="research-tile" href="#/anvendelighed"><strong>Regler for et skib</strong><span>Undersøg anvendelighed ud fra skibets oplysninger.</span></a>
+          <a className="research-tile" href="#/skibsregler"><strong>Regler for et skib</strong><span>Undersøg anvendelighed ud fra skibets oplysninger.</span></a>
         </div>
       </section>
       <section aria-labelledby="library-topics">
