@@ -78,6 +78,8 @@ function toQuery(params) {
 }
 
 export const api = {
+  instruments: (params) => request(`/api/instruments${toQuery(params)}`),
+  instrumentText: (id) => request(`/api/instruments/${id}/text`, { cache: 'no-store' }),
   search: (params) => request(`/api/search${toQuery(params)}`),
   documents: (params) => request(`/api/documents${toQuery(params)}`),
   document: (id) => request(`/api/documents/${id}`),
