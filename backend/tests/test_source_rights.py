@@ -343,3 +343,36 @@ def test_upstream_relations_do_not_derive_or_disclose_registered_source_labels(m
         extract.assert_not_called()
     assert session.scalar(select(func.count()).select_from(DocumentRelation).where(
         DocumentRelation.source_document_id == private.id)) == 0
+
+
+def test_revocation_purges_all_geographic_evidence_for_affected_document(managed):
+    from app.models.geography import (
+        GeographicArea, GeographicDetectionRun, GeographicReviewQueueItem,
+        DocumentGeographicApplicability,
+    )
+    session, rights, _ = managed
+    evidence = grant(session, actions=list(Action))
+    document = store(session, incoming()).document
+    legacy = store(session, make_document("Sølov", "Legacy body remains unchanged.")).document
+    area = GeographicArea(slug="test-area", name="Test area", area_type="sea_area")
+    session.add(area)
+    session.flush()
+    for doc in (document, legacy):
+        run = GeographicDetectionRun(document_id=doc.id, document_version_id=doc.current_version_id,
+            detector_version="test", input_hash="x" * 64, trigger="cli", status="COMPLETED")
+        session.add(run)
+        session.flush()
+        session.add_all([
+            DocumentGeographicApplicability(document_id=doc.id, document_version_id=doc.current_version_id,
+                area_id=area.id, detection_run_id=run.id, source_field="content", match_text="test",
+                context=SECRET, applicability="MENTIONS", confidence=1.0,
+                detection_method="manual", detector_version="test", evidence_status="superseded"),
+            GeographicReviewQueueItem(document_id=doc.id, reason="unknown_area",
+                candidate_key="test", match_text="test", context=SECRET),
+        ])
+    session.commit()
+    assert rights.revoke_and_purge(evidence.id) == 1
+    session.commit()
+    for model in (DocumentGeographicApplicability, GeographicReviewQueueItem, GeographicDetectionRun):
+        assert session.scalar(select(func.count()).select_from(model).where(model.document_id == document.id)) == 0
+        assert session.scalar(select(func.count()).select_from(model).where(model.document_id == legacy.id)) == 1
